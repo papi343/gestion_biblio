@@ -16,12 +16,9 @@ public abstract class Adherent {
         if (matricule == null || matricule.trim().isEmpty()) {
             throw new DonneeInvalideException("Le matricule est obligatoire.");
         }
-        if (nom == null || nom.trim().isEmpty() || prenom == null || prenom.trim().isEmpty()) {
-            throw new DonneeInvalideException("Le nom et le prénom sont obligatoires.");
-        }
         this.matricule = matricule.trim().toUpperCase();
-        this.nom = nom.trim();
-        this.prenom = prenom.trim();
+        setNom(nom);
+        setPrenom(prenom);
         setEmail(email);
     }
 
@@ -33,10 +30,11 @@ public abstract class Adherent {
     }
 
     public final void setEmail(String email) {
-        if (email == null || !EMAIL.matcher(email).matches()) {
+        String emailNettoye = email == null ? null : email.trim();
+        if (emailNettoye == null || !EMAIL.matcher(emailNettoye).matches()) {
             throw new DonneeInvalideException("Email invalide : " + email);
         }
-        this.email = email.toLowerCase().trim();
+        this.email = emailNettoye.toLowerCase();
     }
 
     public String getMatricule() {
@@ -47,16 +45,22 @@ public abstract class Adherent {
         return nom;
     }
 
-    public void setNom(String nom) {
-        this.nom = nom;
+    public final void setNom(String nom) {
+        if (nom == null || nom.trim().isEmpty()) {
+            throw new DonneeInvalideException("Le nom est obligatoire.");
+        }
+        this.nom = nom.trim();
     }
 
     public String getPrenom() {
         return prenom;
     }
 
-    public void setPrenom(String prenom) {
-        this.prenom = prenom;
+    public final void setPrenom(String prenom) {
+        if (prenom == null || prenom.trim().isEmpty()) {
+            throw new DonneeInvalideException("Le prénom est obligatoire.");
+        }
+        this.prenom = prenom.trim();
     }
 
     public String getEmail() {

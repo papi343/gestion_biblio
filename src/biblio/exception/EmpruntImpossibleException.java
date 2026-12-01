@@ -1,6 +1,6 @@
 package biblio.exception;
 
-public class EmpruntImpossibleException extends RuntimeException {
+public class EmpruntImpossibleException extends BiblioException {
 
     public enum Motif {
         NON_EMPRUNTABLE,
@@ -11,8 +11,9 @@ public class EmpruntImpossibleException extends RuntimeException {
         ACCES_REFUSE
     }
 
-    private  final  Motif motif;
-        public EmpruntImpossibleException(Motif motif,String message) {
+    private final Motif motif;
+
+    public EmpruntImpossibleException(Motif motif, String message) {
         super(message);
         this.motif = motif;
     }

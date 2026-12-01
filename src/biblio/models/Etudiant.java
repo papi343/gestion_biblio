@@ -1,11 +1,13 @@
 package biblio.models;
 
+import biblio.exception.DonneeInvalideException;
+
 public class Etudiant extends Adherent {
     private String niveau;
 
     public Etudiant(String matricule, String nom, String prenom, String email, String niveau) {
         super(matricule, nom, prenom, email);
-        this.niveau = niveau;
+        setNiveau(niveau);
     }
 
     @Override
@@ -26,7 +28,10 @@ public class Etudiant extends Adherent {
         return niveau;
     }
 
-    public void setNiveau(String niveau) {
-        this.niveau = niveau;
+    public final void setNiveau(String niveau) {
+        if (niveau == null || niveau.trim().isEmpty()) {
+            throw new DonneeInvalideException("Le niveau est obligatoire pour un étudiant.");
+        }
+        this.niveau = niveau.trim();
     }
 }

@@ -1,11 +1,13 @@
 package biblio.models;
 
+import biblio.exception.DonneeInvalideException;
+
 public class Enseignant extends Adherent {
     private String departement;
 
     public Enseignant(String matricule, String nom, String prenom, String email, String departement) {
         super(matricule, nom, prenom, email);
-        this.departement = departement;
+        setDepartement(departement);
     }
 
     @Override
@@ -22,7 +24,10 @@ public class Enseignant extends Adherent {
         return departement;
     }
 
-    public void setDepartement(String departement) {
-        this.departement = departement;
+    public final void setDepartement(String departement) {
+        if (departement == null || departement.trim().isEmpty()) {
+            throw new DonneeInvalideException("Le département est obligatoire pour un enseignant.");
+        }
+        this.departement = departement.trim();
     }
 }

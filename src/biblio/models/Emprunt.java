@@ -26,6 +26,9 @@ public class Emprunt {
     public Emprunt(Integer id, Adherent adherent, Document document, LocalDate dateEmprunt,
                    LocalDate dateRetourPrevue, LocalDate dateRetourEffective) {
         this(adherent, document, dateEmprunt, dateRetourPrevue);
+        if (dateRetourEffective != null && dateRetourEffective.isBefore(dateEmprunt)) {
+            throw new DonneeInvalideException("La date de retour effective ne peut être antérieure à la date d'emprunt.");
+        }
         this.id = id;
         this.dateRetourEffective = dateRetourEffective;
     }
@@ -35,6 +38,7 @@ public class Emprunt {
     }
 
     public boolean estEnRetard(LocalDate jour) {
+        Objects.requireNonNull(jour, "La date de référence est obligatoire");
         return estEnCours() && jour.isAfter(dateRetourPrevue);
     }
 
@@ -47,6 +51,7 @@ public class Emprunt {
     }
 
     public void marquerRetour(LocalDate jour) {
+        Objects.requireNonNull(jour, "La date de retour est obligatoire");
         if (!estEnCours()) {
             throw new IllegalStateException("L'emprunt n°" + id + " a déjà été clos le " + dateRetourEffective);
         }
@@ -82,5 +87,17 @@ public class Emprunt {
 
     public LocalDate getDateRetourEffective() {
         return dateRetourEffective;
+    }
+
+    @Override
+    public String toString() {
+        String statut = estEnCours() ? "EN COURS" : "RENDU le " + dateRetourEffective;
+        return String.format("Emprunt #%s | %s -> %s | du %s au %s (%s)",
+                id != null ? id : "?",
+                adherent.getMatricule(),
+                document.getCode(),
+                dateEmprunt,
+                dateRetourPrevue,
+                statut);
     }
 }
